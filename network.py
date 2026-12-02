@@ -1,0 +1,107 @@
+import math
+import random
+weights = [] 
+biases = []
+random.seed(42)
+from data import load_mnist_data
+from data import modify_mnist_data
+
+
+
+def main():
+    data = load_mnist_train()
+    build_network(inputs=784, hidden=32, output=10)
+    hiddens, outputs = forward_prop(image_data = data[0])
+    print(hiddens)
+    print(outputs)
+    
+
+
+def build_network(inputs=784, hidden=32, output=10):
+    weights.clear()
+    biases.clear()
+    layer  = 0
+    if layer == 0:
+        frame0 = []
+        biases_frame =[]
+        for i in range(0, hidden):
+            frame1 = []
+            for j in range(0, inputs):
+                frame2 = []
+                frame2.append(random.uniform(-0.1, 0.1))
+                frame1.append(frame2)
+            frame0.append(frame1)
+            biases_frame.append(random.uniform(-0.1, 0.1))
+        biases.append(biases_frame)
+        weights.append(frame0)
+        layer += 1
+    if layer == 1:
+        frame0 = []
+        biases_frame =[]
+        for i in range(0, output):
+            frame1 = []
+            for j in range(0, hidden):
+                frame2 = []
+                frame2.append(random.uniform(-0.1, 0.1))
+                frame1.append(frame2)
+            frame0.append(frame1)
+            biases_frame.append(random.uniform(-0.1, 0.1))
+        biases.append(biases_frame)
+        weights.append(frame0)
+
+def forward_prop(image_data):
+    hidden_data = []
+    output_data = []
+    input_data = image_data
+    #input_data[1] is the first; input[0] is the answer
+    for i in range(len(weights[0])):
+        total = biases[0][i]
+        for j in range(len(weights[0][i])):
+            total += (weights[0][i][j][0]) * (input_data[j+1])
+        hidden_data.append(sigmoid(total))
+
+    for i in range(len(weights[1])):
+        total = biases[1][i]
+        for j in range(len(weights[1][i])):
+            total += (weights[1][i][j][0]) * (hidden_data[j])
+        output_data.append(total)
+
+    return hidden_data, softmax(output_data)
+
+ 
+
+def sigmoid(z):
+    if z >= 0:
+        return 1 / (1 + math.exp(-z))
+    else:
+        e = math.exp(z)
+        return e / (1 + e)
+
+
+def softmax(output):
+    largest = max(output)
+    for i in range(len(output)):
+        output[i] = math.exp(output[i] - largest)
+    total = sum(output)
+    for i in range(len(output)):
+        output[i] = output[i]/total
+    return output
+        
+    
+
+
+
+
+
+def load_mnist_train():
+    temp = load_mnist_data()
+    temp = modify_mnist_data(temp)
+    return temp
+
+
+            
+
+
+
+if __name__ == '__main__':
+    main()
