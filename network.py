@@ -6,14 +6,12 @@ random.seed(42)
 from data import load_mnist_data
 from data import modify_mnist_data
 
-
-
 def main():
     data = load_mnist_train()
     build_network(inputs=784, hidden=32, output=10)
-    hiddens, outputs = forward_prop(image_data = data[0])
-    print(hiddens)
-    print(outputs)
+    hiddens, outputs, label = forward_prop(image_data = data[0])
+    loss, answer = train(hiddens, outputs, label, weights, biases, image_data = data[0], learning_rate = 0.1)
+    
     
 
 
@@ -66,9 +64,37 @@ def forward_prop(image_data):
             total += (weights[1][i][j][0]) * (hidden_data[j])
         output_data.append(total)
 
-    return hidden_data, softmax(output_data)
+    return hidden_data, softmax(output_data), float(input_data[0])
 
- 
+def train(hidden, output, answer, weights, biases, image_data, learning_rate):
+    output_error = []
+    hidden_error = []
+    for i in range(len(output)):
+            if i == (answer):
+                output_error.append(output[i] - 1)
+            else:
+                output_error.append(output[i] - 0)
+    for i in range(len(hidden)):
+        blame = 0
+        for j in range(len(output_error)):
+            blame += output_error[j] * weights[1][j][i][0]
+        hidden_error.append(blame * hidden[i] * (1-hidden[i]))
+
+    new_weights = weights
+    new_biases = biases
+    for i in range(len(new_weights[1])):
+        for j in range(len(new_weights[1][i])):
+            new_weights[1][i][j][0] = new_weights[1][i][j][0] - (output_error[i] * hidden[j] * learning_rate)
+        new_biases[1][i] = new_biases[1][i] - (output_error[i] * learning_rate)
+
+    for i in range(len(new_weights[0])):
+            for j in range(len(new_weights[0][i])):
+                new_weights[0][i][j][0] = new_weights[0][i][j][0] - (hidden_error[i] * image_data[j+1] * learning_rate)
+            new_biases[0][i] = new_biases[0][i] - (hidden_error[i] * learning_rate)
+    return -math.log(output[int(answer)] + 1e-12), (answer)
+            
+    
+
 
 def sigmoid(z):
     if z >= 0:
@@ -88,11 +114,6 @@ def softmax(output):
     return output
         
     
-
-
-
-
-
 def load_mnist_train():
     temp = load_mnist_data()
     temp = modify_mnist_data(temp)
