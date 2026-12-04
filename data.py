@@ -3,12 +3,13 @@ import csv
 
 def main():
     data = load_mnist_data()
-    print_minist_data(data)
+    #print_minist_data(data)
     data = modify_mnist_data(data)
 
     
 
-    #print(data[0])
+    print(data[0])
+    print((data[0][1]))
 
 
 def load_mnist_data():

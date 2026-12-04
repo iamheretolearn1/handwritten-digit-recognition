@@ -1,1 +1,17 @@
-<h1>DIGIT RECOGNISER</h1>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Digit Recognizer</title>
+  </head>
+  <body>
+    <canvas id="canvas" width="280" height="280"></canvas>
+    <canvas id="small" width="28" height="28"
+        style="width: 140px; height: 140px; image-rendering: pixelated;"></canvas>
+    <button id="clear">CLEAR</button>
+    <button id="predict">PREDICT</button>
+    <p id="result"></p>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
