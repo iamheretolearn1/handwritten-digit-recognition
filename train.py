@@ -11,7 +11,6 @@ def main():
     data = load_mnist_train()
     build_network(inputs=784, hidden=32, output=10)
 
-    
     epoch = 3
     set = 60000
     check_in = 30000

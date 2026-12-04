@@ -9,35 +9,35 @@ from data import load_mnist_data
 from data import modify_mnist_data
 
 def main():
-    TRAINING TEST
-    data = load_mnist_train()
-    build_network(inputs=784, hidden=32, output=10)
-    hiddens, outputs, label = forward_prop(image_data = data[0])
-    loss, answer, prediction = train(hiddens, outputs, label, weights, biases, image_data = data[0], learning_rate = 0.05)
+    # TRAINING TEST
+    # data = load_mnist_train()
+    # build_network(inputs=784, hidden=32, output=10)
+    # hiddens, outputs, label = forward_prop(image_data = data[0])
+    # loss, answer, prediction = train(hiddens, outputs, label, weights, biases, image_data = data[0], learning_rate = 0.05)
 
 
 
     # TESTING WEIGHTS
-    # build_network(inputs=784, hidden=32, output=10)
-    # load_weights("weights_epoch2.json")
-    # with open('data/mnist_test.csv', 'r') as file:
-    #         data = list(csv.reader(file, delimiter=','))
-    # list_data = []
-    # for i in range(0, len(data)):
-    #     temp = []
-    #     for j in range(0, len(data[i])):
-    #         if j != 0:
-    #             data[i][j] = float(data[i][j])/255
-    #         temp.append(data[i][j])
-    #     list_data.append(temp)
-    # data = list_data
-    # correct = 0
-    # random.shuffle(data)
-    # for i in range(5000):
-    #     hiddens, outputs, label = forward_prop(image_data = data[i])
-    #     if outputs.index(max(outputs)) == label:
-    #         correct += 1
-    # print(f"{correct/5000:.2%}")
+    build_network(inputs=784, hidden=32, output=10)
+    load_weights("weights_epoch3.json")
+    with open('data/mnist_test.csv', 'r') as file:
+            data = list(csv.reader(file, delimiter=','))
+    list_data = []
+    for i in range(0, len(data)):
+        temp = []
+        for j in range(0, len(data[i])):
+            if j != 0:
+                data[i][j] = float(data[i][j])/255
+            temp.append(data[i][j])
+        list_data.append(temp)
+    data = list_data
+    correct = 0
+    random.shuffle(data)
+    for i in range(5000):
+        hiddens, outputs, label = forward_prop(image_data = data[i])
+        if outputs.index(max(outputs)) == label:
+            correct += 1
+    print(f"{correct/5000:.2%}")
 
 def build_network(inputs=784, hidden=32, output=10):
     weights.clear()
