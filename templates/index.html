@@ -4,14 +4,31 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Digit Recognizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
   </head>
   <body>
     <canvas id="canvas" width="280" height="280"></canvas>
+    <p style="font-family: Silkscreen;">Computer Input (28px x 28px)</p>
     <canvas id="small" width="28" height="28"
         style="width: 140px; height: 140px; image-rendering: pixelated;"></canvas>
-    <button id="clear">CLEAR</button>
-    <button id="predict">PREDICT</button>
-    <p id="result"></p>
+    <button id="clear" style="font-family: Silkscreen;">CLEAR</button>
+    <p id="result" style="font-family: Silkscreen;"></p>
+    <div id="prob0" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
+    <div id="prob1" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
+    <div id="prob2" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
+    <div id="prob3" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
+    <div id="prob4" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
+    <div id="prob5" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
+    <div id="prob6" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
+    <div id="prob7" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
+    <div id="prob8" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
+    <div id="prob9" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <div class="network-hidden" style="font-family: Silkscreen;">NETWORK-HIDDEN</div>
+    <div class="network-output" style="font-family: Silkscreen;">NETWORK-OUTPUT</div>
+    <div style = "color: cornflowerblue; font-family: Silkscreen; font-size: 100px;"> woop woop</div>
   </body>
 </html>

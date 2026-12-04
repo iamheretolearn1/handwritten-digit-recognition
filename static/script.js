@@ -1,4 +1,36 @@
-// Drawing setup adapted from Claude
+// Drawing script guided heavily by Claude
+
+window.addEventListener("load", () => {
+    const small = document.getElementById("small");
+    const smallCtx = small.getContext("2d");
+    smallCtx.fillStyle = "black";
+    smallCtx.fillRect(0, 0, 28, 28);
+    document.getElementById("result").textContent =
+        `No Drawing Detected`;
+    data = {
+  "prediction": 0,
+  "probabilities": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "hiddens": [
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0
+  ]
+}
+generate_network(data.hiddens, data.probabilities);
+});
+
 
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
@@ -33,15 +65,107 @@ canvas.addEventListener("pointermove", (event) => {
 });
 
 
-canvas.addEventListener("pointerup", () => { drawing = false; });
-canvas.addEventListener("pointerleave", () => { drawing = false; });
+canvas.addEventListener("pointerup", () => { drawing = false; 
+    run_predict()
+});
 
+
+canvas.addEventListener("pointerleave", () => { drawing = false; 
+    run_predict()
+});
+
+
+async function run_predict() {
+    const pixels = getPixels();
+
+    const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ drawing: pixels }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        document.getElementById("result").textContent = "Error: " + result.error;
+        return;
+    }
+
+    const confidence = (result.probabilities[result.prediction] * 100).toFixed(1);
+    document.getElementById("result").textContent =
+        `I think it's a ${result.prediction} (${confidence}% sure).`;
+
+    for (let i = 0; i < result.probabilities.length; i++) {
+        const prob = document.getElementById(`prob${i}`);
+        prob.style.width = `${((result.probabilities[i] * 30).toFixed(3))}%`
+        prob.style.backgroundColor = color_picker((result.probabilities[i]).toFixed(3));
+    }
+
+    generate_network(result.hiddens, result.probabilities);
+}
+
+
+function generate_network(hiddens, outputs) {
+    const number = document.querySelectorAll(".node").length;
+    for (let i = 0; i < number; i++) {
+        const node1 = document.querySelector(".node");
+        node1.remove();
+    }
+
+    for (let i = 0; i < hiddens.length; i++) {
+        const newNode = document.createElement("div");
+        newNode.textContent = hiddens[i].toFixed(5);
+        newNode.classList.add("node");
+        newNode.id = `hidden${i}`;
+        newNode.style.background = color_picker(hiddens[i].toFixed(3));
+        newNode.style.width = "fit-content";
+        newNode.style.fontFamily = "Silkscreen";
+        const hidden = document.querySelector(".network-hidden");
+        hidden.append(newNode);
+
+    }
+
+    for (let i = 0; i < outputs.length; i++) {
+        const newNode = document.createElement("div");
+        newNode.textContent = outputs[i].toFixed(5);
+        newNode.classList.add("node");
+        newNode.id = `output${i}`;
+        newNode.style.background = color_picker(outputs[i].toFixed(3));
+        newNode.style.width = "fit-content";
+        newNode.style.fontFamily = "Silkscreen";
+        const hidden = document.querySelector(".network-output");
+        hidden.append(newNode);
+    }
+}
 
 document.getElementById("clear").addEventListener("click", () => {
     ctx.fillStyle = "black";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const small = document.getElementById("small");
+    const smallCtx = small.getContext("2d");
+    smallCtx.fillStyle = "black";
+    smallCtx.fillRect(0, 0, 28, 28);
+    for (let i = 0; i < 10; i++) {
+        const prob = document.getElementById(`prob${i}`);
+        prob.style.width = `${30/(10)}%` 
+        prob.style.backgroundColor = color_picker(0);
+    }
+    document.getElementById("result").textContent =
+        `No Drawing Detected`;
+    
+    const number = document.querySelectorAll(".node").length;
+    nodelist = document.querySelectorAll(".node");
+    for (let i = 0; i < number; i++) {
+        const node1 = nodelist[i];    
+        node1.textContent = 0.00.toFixed(3);
+        node1.style.background = color_picker(0);
+    }
+
 });
 
+function color_picker(pct) {
+    return `hsl(0, 0%, ${30 + (pct)*70}%)`;
+}
 
 const small = document.getElementById("small");
 const smallCtx = small.getContext("2d");
@@ -106,23 +230,4 @@ function getPixels() {
 
 
 
-document.getElementById("predict").addEventListener("click", async () => {
-    const pixels = getPixels();
-
-    const response = await fetch("/predict", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ drawing: pixels }),
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-        document.getElementById("result").textContent = "Error: " + result.error;
-        return;
-    }
-
-    const confidence = (result.probabilities[result.prediction] * 100).toFixed(1);
-    document.getElementById("result").textContent =
-        `I think it's a ${result.prediction} (${confidence}% sure). Here are my probabilities: ${result.probabilities}`;
-});
+// CSS SCRIPT 

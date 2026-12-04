@@ -16,10 +16,8 @@ def predict():
         if len(drawing) == 784:
             drawing.insert(0,0)
             hiddens, outputs, answer = forward_prop(drawing) 
-    return jsonify({"prediction": outputs.index(max(outputs)), "probabilities": outputs})
-
-
-
+    return jsonify({"prediction": outputs.index(max(outputs)), "probabilities": outputs, "hiddens": hiddens})
+    
 
 
 if __name__ == "__main__":

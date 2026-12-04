@@ -6,11 +6,8 @@ def main():
     #print_minist_data(data)
     data = modify_mnist_data(data)
 
-    
-
     print(data[0])
     print((data[0][1]))
-
 
 def load_mnist_data():
     with open('data/mnist_train.csv', 'r') as file:
@@ -44,11 +41,6 @@ def print_minist_data(data, limit=5, row=28):
         print(data[i][0], end='\n\n')
 
             
-
-
-
-    
-    
 
 if __name__ == '__main__':
     main()
