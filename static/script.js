@@ -1,13 +1,5 @@
 // Drawing script guided heavily by Claude
-
-window.addEventListener("load", () => {
-    const small = document.getElementById("small");
-    const smallCtx = small.getContext("2d");
-    smallCtx.fillStyle = "black";
-    smallCtx.fillRect(0, 0, 28, 28);
-    document.getElementById("result").textContent =
-        `No Drawing Detected`;
-    data = {
+data = {
   "prediction": 0,
   "probabilities": [
     0,
@@ -28,6 +20,15 @@ window.addEventListener("load", () => {
     0, 0, 0, 0, 0, 0, 0, 0
   ]
 }
+
+
+window.addEventListener("load", () => {
+    const small = document.getElementById("small");
+    const smallCtx = small.getContext("2d");
+    smallCtx.fillStyle = "black";
+    smallCtx.fillRect(0, 0, 28, 28);
+    document.getElementById("result").textContent =
+        `Computer: No Drawing Detected`;
 generate_network(data.hiddens, data.probabilities);
 });
 
@@ -93,19 +94,19 @@ async function run_predict() {
 
     const confidence = (result.probabilities[result.prediction] * 100).toFixed(1);
     document.getElementById("result").textContent =
-        `I think it's a ${result.prediction} (${confidence}% sure).`;
+        `Computer: I think it's a ${result.prediction} (${confidence}% sure).`;
 
     for (let i = 0; i < result.probabilities.length; i++) {
         const prob = document.getElementById(`prob${i}`);
-        prob.style.width = `${((result.probabilities[i] * 30).toFixed(3))}%`
+        prob.style.width = `${((result.probabilities[i] * 98).toFixed(3))}%`
         prob.style.backgroundColor = color_picker((result.probabilities[i]).toFixed(3));
     }
 
-    generate_network(result.hiddens, result.probabilities);
+    generate_network(result.hiddens, result.probabilities, result.prediction);
 }
 
 
-function generate_network(hiddens, outputs) {
+function generate_network(hiddens, outputs, predictions) {
     const number = document.querySelectorAll(".node").length;
     for (let i = 0; i < number; i++) {
         const node1 = document.querySelector(".node");
@@ -136,6 +137,54 @@ function generate_network(hiddens, outputs) {
         const hidden = document.querySelector(".network-output");
         hidden.append(newNode);
     }
+
+    for (let i = 0; i < outputs.length; i++) {
+        const newNode = document.createElement("div");
+        newNode.textContent = `${(outputs[i]*100).toFixed(2)}%`;
+        newNode.classList.add("node");
+        newNode.id = `output${i}`;
+        newNode.style.background = color_picker(0.9);
+        newNode.style.width = "fit-content";
+        newNode.style.fontFamily = "Silkscreen";
+        newNode.style.margin = "1.2px";
+        newNode.style.padding = "2px 2px";
+        newNode.style.border = "1px";
+        newNode.style.fontSize = "17px";
+        newNode.style.borderRadius = "2px";
+        if (i == predictions) {
+            newNode.style.color = "rgb(41, 99, 206)";
+        }
+        else {
+            newNode.style.color = "dimgray";
+        }
+        const hidden = document.querySelector(".prediction-label");
+        hidden.append(newNode);
+    }
+
+    for (let i = 0; i < outputs.length; i++) {
+        const newNode = document.createElement("div");
+        newNode.textContent = `${i}`;
+        newNode.classList.add("node");
+        newNode.id = `number${i}`;
+        newNode.style.background = color_picker(0.9);
+        newNode.style.margin = "1.2px";
+        newNode.style.width = "fit-content";
+        newNode.style.fontFamily = "Silkscreen";
+        newNode.style.padding = "2px 15px";
+        newNode.style.minWidth = "12.743px";
+        newNode.style.border = "1px";
+        newNode.style.fontSize = "17px";
+        newNode.style.borderRadius = "2px";
+        newNode.style.textAlign = "center"
+         if (i == predictions) {
+            newNode.style.color = "rgb(41, 99, 206)";
+        }
+        else {
+            newNode.style.color = "dimgray";
+        }
+        const hidden = document.querySelector(".prediction-number");
+        hidden.append(newNode);
+    }
 }
 
 document.getElementById("clear").addEventListener("click", () => {
@@ -147,20 +196,20 @@ document.getElementById("clear").addEventListener("click", () => {
     smallCtx.fillRect(0, 0, 28, 28);
     for (let i = 0; i < 10; i++) {
         const prob = document.getElementById(`prob${i}`);
-        prob.style.width = `${30/(10)}%` 
+        prob.style.width = `0%` 
         prob.style.backgroundColor = color_picker(0);
     }
     document.getElementById("result").textContent =
-        `No Drawing Detected`;
+        `Computer: No Drawing Detected`;
+
     
     const number = document.querySelectorAll(".node").length;
     nodelist = document.querySelectorAll(".node");
     for (let i = 0; i < number; i++) {
         const node1 = nodelist[i];    
-        node1.textContent = 0.00.toFixed(3);
-        node1.style.background = color_picker(0);
+        node1.remove();
     }
-
+    generate_network(data.hiddens, data.probabilities);
 });
 
 function color_picker(pct) {

@@ -4,31 +4,64 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Digit Recognizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 
   </head>
-  <body>
-    <canvas id="canvas" width="280" height="280"></canvas>
-    <p style="font-family: Silkscreen;">Computer Input (28px x 28px)</p>
+  <body style="padding: 0px; margin: 0px;">
+    <header style="border: 10px groove; padding:5px; background-color: gainsboro; margin: 0px; text-align: center;"><pre style="color: rgb(41, 99, 206); font-size: 0.8rem;">██╗  ██╗ █████╗ ███╗   ██╗██████╗ ██╗    ██╗██████╗ ██╗████████╗████████╗███████╗███╗   ██╗    ██████╗ ██╗ ██████╗ ██╗████████╗    ██████╗ ███████╗ ██████╗ ██████╗  ██████╗ ███╗   ██╗██╗███████╗███████╗██████╗ 
+██║  ██║██╔══██╗████╗  ██║██╔══██╗██║    ██║██╔══██╗██║╚══██╔══╝╚══██╔══╝██╔════╝████╗  ██║    ██╔══██╗██║██╔════╝ ██║╚══██╔══╝    ██╔══██╗██╔════╝██╔════╝██╔═══██╗██╔════╝ ████╗  ██║██║╚══███╔╝██╔════╝██╔══██╗
+███████║███████║██╔██╗ ██║██║  ██║██║ █╗ ██║██████╔╝██║   ██║      ██║   █████╗  ██╔██╗ ██║    ██║  ██║██║██║  ███╗██║   ██║       ██████╔╝█████╗  ██║     ██║   ██║██║  ███╗██╔██╗ ██║██║  ███╔╝ █████╗  ██████╔╝
+██╔══██║██╔══██║██║╚██╗██║██║  ██║██║███╗██║██╔══██╗██║   ██║      ██║   ██╔══╝  ██║╚██╗██║    ██║  ██║██║██║   ██║██║   ██║       ██╔══██╗██╔══╝  ██║     ██║   ██║██║   ██║██║╚██╗██║██║ ███╔╝  ██╔══╝  ██╔══██╗
+██║  ██║██║  ██║██║ ╚████║██████╔╝╚███╔███╔╝██║  ██║██║   ██║      ██║   ███████╗██║ ╚████║    ██████╔╝██║╚██████╔╝██║   ██║       ██║  ██║███████╗╚██████╗╚██████╔╝╚██████╔╝██║ ╚████║██║███████╗███████╗██║  ██║
+╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═════╝  ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝   ╚═╝      ╚═╝   ╚══════╝╚═╝  ╚═══╝    ╚═════╝ ╚═╝ ╚═════╝ ╚═╝   ╚═╝       ╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝╚═╝╚══════╝╚══════╝╚═╝  ╚═╝</pre></header>
+
+    <div class="main-container1" style="padding: 0px; margin: 0px; width: 100%;">
+      <div class="canvas-container" style="width: 280px; height: 351px; padding: 0px; margin: 0px;">
+        <p style="font-family: Silkscreen; font-size: 1.2rem; margin: 3px; color: rgb(41, 99, 206)">&lt;DRAW DIGITS HERE&gt;</p>
+        <canvas id="canvas" width="280" height="280"></canvas>
+        <button id="clear" class ="button" style="font-family: Silkscreen; font-size: 1rem; width: 100px; margin:10px; color: rgb(41, 99, 206); border: 3px outset;">CLEAR</button>
+      </div>
+    
+
+      <div class="prediction-number" style="padding: 0px; margin: 0px; width: 5%;">
+        <p style="font-family: Silkscreen; font-size: 1.2rem; margin: 3px; color: rgb(41, 99, 206);">&lt(X)&gt</p>
+      </div>
+     
+      
+
+      <div class="prediction-container" style="padding: 0px; margin: 0px; width: 47%;">
+        <p style="font-family: Silkscreen; font-size: 1.2rem; margin: 3px auto; color: rgb(41, 99, 206)">&ltDISTRIBUTION&gt</p>
+        <div id="prob0" style="background-color: hsl(0, 0%, 30%); border: 1px solid gray; padding: 10px 1px; border-radius: 2px; width: 0%; margin: 3.2px;"></div>
+        <div id="prob1" style="background-color: hsl(0, 0%, 30%); border: 1px solid gray; padding: 10px 1px; border-radius: 2px; width: 0%; margin: 3.2px;"></div>
+        <div id="prob2" style="background-color: hsl(0, 0%, 30%); border: 1px solid gray; padding: 10px 1px; border-radius: 2px; width: 0%; margin: 3.2px;"></div>
+        <div id="prob3" style="background-color: hsl(0, 0%, 30%); border: 1px solid gray; padding: 10px 1px; border-radius: 2px; width: 0%; margin: 3.2px;"></div>
+        <div id="prob4" style="background-color: hsl(0, 0%, 30%); border: 1px solid gray; padding: 10px 1px; border-radius: 2px; width: 0%; margin: 3.2px;"></div>
+        <div id="prob5" style="background-color: hsl(0, 0%, 30%); border: 1px solid gray; padding: 10px 1px; border-radius: 2px; width: 0%; margin: 3.2px;"></div>
+        <div id="prob6" style="background-color: hsl(0, 0%, 30%); border: 1px solid gray; padding: 10px 1px; border-radius: 2px; width: 0%; margin: 3.2px;"></div>
+        <div id="prob7" style="background-color: hsl(0, 0%, 30%); border: 1px solid gray; padding: 10px 1px; border-radius: 2px; width: 0%; margin: 3.2px;"></div>
+        <div id="prob8" style="background-color: hsl(0, 0%, 30%); border: 1px solid gray; padding: 10px 1px; border-radius: 2px; width: 0%; margin: 3.2px;"></div>
+        <div id="prob9" style="background-color: hsl(0, 0%, 30%); border: 1px solid gray; padding: 10px 1px; border-radius: 2px; width: 0%; margin: 3.2px;"></div>
+      </div>
+
+      <div class="prediction-label" style="padding: 0px; margin: 0px; width: 4.9%;">
+        <p style="font-family: Silkscreen; font-size: 1.2rem; margin: 3px 0px; color: rgb(41, 99, 206)">&ltP(X)&gt</p>
+      </div>
+
+
+    </div>
+
+    <p id="result" style="font-family: Silkscreen; font-size: 2.5rem; margin: 2% 15%; text-align: center; background-color: gainsboro; color: rgb(41, 99, 206); border: 5px groove;"></p>
+ 
+  
+    <div class="network-input" style="font-family: Silkscreen;">NETWORK-INPUTS</div>
     <canvas id="small" width="28" height="28"
         style="width: 140px; height: 140px; image-rendering: pixelated;"></canvas>
-    <button id="clear" style="font-family: Silkscreen;">CLEAR</button>
-    <p id="result" style="font-family: Silkscreen;"></p>
-    <div id="prob0" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
-    <div id="prob1" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
-    <div id="prob2" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
-    <div id="prob3" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
-    <div id="prob4" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
-    <div id="prob5" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
-    <div id="prob6" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
-    <div id="prob7" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
-    <div id="prob8" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
-    <div id="prob9" style="background-color: hsl(0, 0%, 30%); border: 1px solid lightblue; padding: 11px 1px; border-radius: 4px; width: 3%; margin: 5px;"></div>
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
     <div class="network-hidden" style="font-family: Silkscreen;">NETWORK-HIDDEN</div>
     <div class="network-output" style="font-family: Silkscreen;">NETWORK-OUTPUT</div>
     <div style = "color: cornflowerblue; font-family: Silkscreen; font-size: 100px;"> woop woop</div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
   </body>
 </html>

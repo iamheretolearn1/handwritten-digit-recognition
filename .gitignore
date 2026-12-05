@@ -4,3 +4,4 @@ __pycache__/
 weights_epoch1.json
 weights_epoch2.json
 weights_epoch3.json
+test_api.py
