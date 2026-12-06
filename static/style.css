@@ -32,3 +32,41 @@
   transform: translateY(1px);
   box-shadow: 0 1.5px #666;
 }
+
+
+
+.node {
+    font-size: 0px;
+    transition: font-size 0.3s ease;
+    border: 1px solid gray;
+}
+
+.selected {
+    font-size: 0px;
+    transition: font-size 0.3s ease;
+    border: 1px solid black;
+}
+
+
+.node:hover {
+    font-size: 25px;
+    border: 1px solid black;
+}
+
+.main-container2 {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.network-hidden, .network-output, .network-input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

@@ -99,7 +99,7 @@ async function run_predict() {
     for (let i = 0; i < result.probabilities.length; i++) {
         const prob = document.getElementById(`prob${i}`);
         prob.style.width = `${((result.probabilities[i] * 98).toFixed(3))}%`
-        prob.style.backgroundColor = color_picker((result.probabilities[i]).toFixed(3));
+        prob.style.backgroundColor = color_picker(1-(result.probabilities[i]).toFixed(3));
     }
 
     generate_network(result.hiddens, result.probabilities, result.prediction);
@@ -115,12 +115,15 @@ function generate_network(hiddens, outputs, predictions) {
 
     for (let i = 0; i < hiddens.length; i++) {
         const newNode = document.createElement("div");
-        newNode.textContent = hiddens[i].toFixed(5);
+        newNode.textContent = `<h${i+1}>: ${hiddens[i].toFixed(5)}`;
         newNode.classList.add("node");
         newNode.id = `hidden${i}`;
-        newNode.style.background = color_picker(hiddens[i].toFixed(3));
+        newNode.style.background = color_picker(1-hiddens[i].toFixed(3));
         newNode.style.width = "fit-content";
+        newNode.style.padding = "5px";
+        newNode.style.margin = "2.5px";
         newNode.style.fontFamily = "Silkscreen";
+        newNode.style.color = "black";
         const hidden = document.querySelector(".network-hidden");
         hidden.append(newNode);
 
@@ -128,12 +131,18 @@ function generate_network(hiddens, outputs, predictions) {
 
     for (let i = 0; i < outputs.length; i++) {
         const newNode = document.createElement("div");
-        newNode.textContent = outputs[i].toFixed(5);
+        newNode.textContent = `<${i}>: ${outputs[i].toFixed(5)}`;
         newNode.classList.add("node");
         newNode.id = `output${i}`;
-        newNode.style.background = color_picker(outputs[i].toFixed(3));
+        newNode.style.background = color_picker(1-outputs[i].toFixed(3));
         newNode.style.width = "fit-content";
+        newNode.style.padding = "17.64px";
+        newNode.style.margin = "8.82px";
         newNode.style.fontFamily = "Silkscreen";
+        newNode.style.color = "black";
+        if (i == predictions) {
+            newNode.classList.add("selected");
+        }
         const hidden = document.querySelector(".network-output");
         hidden.append(newNode);
     }
