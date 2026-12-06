@@ -1,4 +1,5 @@
-// Drawing script guided heavily by Claude
+
+
 data = {
   "prediction": 0,
   "probabilities": [
@@ -225,6 +226,8 @@ function color_picker(pct) {
     return `hsl(0, 0%, ${30 + (pct)*70}%)`;
 }
 
+
+// Drawing / Canvas processing script guided by Claude
 const small = document.getElementById("small");
 const smallCtx = small.getContext("2d");
 
@@ -286,6 +289,3 @@ function getPixels() {
     return shifted;
 }
 
-
-
-// CSS SCRIPT 

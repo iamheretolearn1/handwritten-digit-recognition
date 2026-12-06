@@ -1,3 +1,6 @@
+# Neural network approach explained by Claude (Anthropic);
+# Implementation written by me
+
 import math
 import csv
 import random
@@ -7,6 +10,7 @@ biases = []
 random.seed(42)
 from data import load_mnist_data
 from data import modify_mnist_data
+
 
 def main():
     # TRAINING TEST

@@ -1,3 +1,6 @@
+# Neural network approach explained by Claude (Anthropic)
+# Implementation written by me
+
 import random
 import json
 random.seed(42)

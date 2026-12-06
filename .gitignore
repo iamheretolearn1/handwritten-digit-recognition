@@ -1,7 +1,6 @@
 # Created by venv; see https://docs.python.org/3/library/venv.html
-data/
 __pycache__/
 weights_epoch1.json
 weights_epoch2.json
 weights_epoch3.json
-test_api.py
+data/

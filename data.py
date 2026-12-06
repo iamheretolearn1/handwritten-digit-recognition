@@ -1,6 +1,5 @@
 import csv
 
-
 def main():
     data = load_mnist_data()
     #print_minist_data(data)

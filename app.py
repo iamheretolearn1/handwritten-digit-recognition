@@ -1,3 +1,4 @@
+# Fixes to /predict suggested by Claude
 from flask import Flask, render_template, request, jsonify
 from network import load_weights, forward_prop
 
